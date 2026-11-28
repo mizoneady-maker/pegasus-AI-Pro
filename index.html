@@ -93,13 +93,13 @@ body{background:#070b14;color:#fff;min-height:100vh;padding:12px;padding-bottom:
     </svg>
   </div>
   <h1>PEGASUS <span>PRO</span></h1>
-  <p>XAUUSD • FOREX • CRYPTO • SIGNAL GENERATOR</p>
+  <p>XAUUSD â€¢ FOREX â€¢ CRYPTO â€¢ SIGNAL GENERATOR</p>
 </div>
 
 <div class="card">
   <div class="top-info">
-    <div class="pair-name"><span id="pairLabel">XAUUSD</span> <span>• <span id="tfLabel">M30</span></span></div>
-    <div class="price-big"><span id="livePrice">3654.00</span><small><span class="live-dot"></span><span id="priceSource">REAL TIME • BINANCE</span></small></div>
+    <div class="pair-name"><span id="pairLabel">XAUUSD</span> <span>â€¢ <span id="tfLabel">M30</span></span></div>
+    <div class="price-big"><span id="livePrice">3654.00</span><small><span class="live-dot"></span><span id="priceSource">REAL TIME â€¢ BINANCE</span></small></div>
   </div>
 
   <div class="pair-row">
@@ -134,11 +134,11 @@ body{background:#070b14;color:#fff;min-height:100vh;padding:12px;padding-bottom:
   </div>
 
   <div class="tp-grid">
-    <div class="tp"><label>TP1 • SECURE</label><b id="tp1">----.--</b><small id="tp1pip">-</small></div>
-    <div class="tp"><label>TP2 • MAIN</label><b id="tp2">----.--</b><small id="tp2pip">-</small></div>
-    <div class="tp"><label>TP3 • RUNNER</label><b id="tp3">----.--</b><small id="tp3pip">-</small></div>
+    <div class="tp"><label>TP1 â€¢ SECURE</label><b id="tp1">----.--</b><small id="tp1pip">-</small></div>
+    <div class="tp"><label>TP2 â€¢ MAIN</label><b id="tp2">----.--</b><small id="tp2pip">-</small></div>
+    <div class="tp"><label>TP3 â€¢ RUNNER</label><b id="tp3">----.--</b><small id="tp3pip">-</small></div>
   </div>
-  <div class="sl-box"><span style="font-size:11px;color:#aaa">STOP LOSS • INVALIDATION</span><br><b id="slText">----.--</b> <span id="slPip"></span></div>
+  <div class="sl-box"><span style="font-size:11px;color:#aaa">STOP LOSS â€¢ INVALIDATION</span><br><b id="slText">----.--</b> <span id="slPip"></span></div>
 
   <div class="ind-grid">
     <div class="ind"><span>MA 7</span><b id="maText">-</b></div>
@@ -146,7 +146,7 @@ body{background:#070b14;color:#fff;min-height:100vh;padding:12px;padding-bottom:
     <div class="ind"><span>ATR</span><b id="atrText">-</b></div>
     <div class="ind"><span>S / R</span><b id="srText">-</b></div>
   </div>
-  <div class="lock-list" id="lockList">?? M15: READY • ?? M30: READY • ?? H1: READY • ?? H4: READY</div>
+  <div class="lock-list" id="lockList">?? M15: READY â€¢ ?? M30: READY â€¢ ?? H1: READY â€¢ ?? H4: READY</div>
 </div>
 
 <div class="card">
@@ -157,7 +157,7 @@ body{background:#070b14;color:#fff;min-height:100vh;padding:12px;padding-bottom:
     <b id="lockTimeText">30:00</b>
     <small id="lockTFText">XAUUSD M30</small>
   </div>
-  <div class="footer"><b>PEGASUS PRO</b><br>ATURAN: A+ GAS • A SANTAI • B / C = WAIT, JANGAN IKUT<br>Lock per TF, TF lain tetep jalan. TP selalu urut.</div>
+  <div class="footer"><b>PEGASUS PRO</b><br>ATURAN: A+ GAS â€¢ A SANTAI â€¢ B / C = WAIT, JANGAN IKUT<br>Lock per TF, TF lain tetep jalan. TP selalu urut.</div>
 </div>
 
 <script>
@@ -189,7 +189,7 @@ async function fetchRealPrice(){
     }catch(e){}
     let d = pairData[currentPair];
     document.getElementById('livePrice').innerText = d.price.toFixed(d.dec);
-    document.getElementById('priceSource').innerText = "REAL TIME • BINANCE • " + new Date().toLocaleTimeString('id-ID');
+    document.getElementById('priceSource').innerText = "REAL TIME â€¢ BINANCE â€¢ " + new Date().toLocaleTimeString('id-ID');
   }catch(e){
     let d = pairData[currentPair];
     document.getElementById('livePrice').innerText = d.price.toFixed(d.dec);
@@ -208,7 +208,7 @@ function updateLockUI(){
   let html="";
   ["M15","M30","H1","H4"].forEach(tf=>{
     let k=currentPair+"_"+tf, left=locks[k]||0;
-    if(left>0){ let m=Math.floor(left/60), s=left%60; html+=`?? ${tf}: ${m}:${s.toString().padStart(2,'0')} • `; } else html+=`?? ${tf}: READY • `;
+    if(left>0){ let m=Math.floor(left/60), s=left%60; html+=`?? ${tf}: ${m}:${s.toString().padStart(2,'0')} â€¢ `; } else html+=`?? ${tf}: READY â€¢ `;
   });
   document.getElementById('lockList').innerText=html+" (Pair: "+currentPair+")";
   let btn=document.getElementById('btnGen');
@@ -220,7 +220,7 @@ function updateLockUI(){
     let m=Math.floor(curLeft/60), s=curLeft%60;
     let timeStr=m+":"+s.toString().padStart(2,'0');
     document.getElementById('countdown').innerText=`?? ${currentPair} ${currentTF} lock ${timeStr} lagi...`;
-    if(bigBox){ bigBox.style.display="block"; document.getElementById('lockTimeText').innerText=timeStr; document.getElementById('lockTFText').innerText=currentPair+" "+currentTF+" • TF lain tetep bisa jalan"; }
+    if(bigBox){ bigBox.style.display="block"; document.getElementById('lockTimeText').innerText=timeStr; document.getElementById('lockTFText').innerText=currentPair+" "+currentTF+" â€¢ TF lain tetep bisa jalan"; }
   } else {
     btn.disabled=false;
     btn.innerText=`?? GENERATE SIGNAL PEGASUS`;
