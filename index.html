@@ -3,293 +3,112 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PEGASUS PRO - Signal Generator</title>
+<title>PEGASUS FUSION AI PRO</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
-body{background:#070b14;color:#fff;min-height:100vh;padding:12px;padding-bottom:30px}
-.banner{background:linear-gradient(135deg,#0a1a3a,#1e3a8a,#f5c518);border-radius:20px;padding:20px 16px;text-align:center;position:relative;overflow:hidden;border:1px solid #f5c518}
-.banner::after{content:"";position:absolute;top:-20px;right:-20px;width:120px;height:120px;background:rgba(255,255,255,.08);border-radius:50%}
-.logo-wrap{width:84px;height:84px;margin:0 auto;background:#000;border:2px solid #f5c518;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 0 20px rgba(245,197,24,.5)}
-.logo-wrap svg{width:58px;height:58px}
-.banner h1{font-size:30px;letter-spacing:4px;font-weight:900;margin-top:8px;text-shadow:0 2px 10px rgba(0,0,0,.5)}
-.banner h1 span{color:#f5c518}
-.banner p{font-size:11px;letter-spacing:2px;color:#e5e7eb;margin-top:6px}
-.card{background:#121826;border:1px solid #1f2937;border-radius:18px;padding:16px;margin-top:12px}
-.pair-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-.pair-btn{flex:1;min-width:70px;padding:10px 0;background:#1f2937;border:1px solid #374151;color:#aaa;border-radius:12px;font-weight:800;font-size:12px;cursor:pointer}
-.pair-btn.active{background:#f5c518;color:#000;border-color:#f5c518}
-.tf-row{display:flex;gap:6px;margin-top:8px}
-.tf-btn{flex:1;padding:9px 0;background:#1f2937;border:1px solid #374151;color:#aaa;border-radius:10px;font-weight:700;font-size:13px;cursor:pointer}
-.tf-btn.active{background:#fff;color:#000;border-color:#fff}
-.tf-btn.lockedTF{background:#3a1a1a;color:#ff6666;border-color:#ff4444}
-.top-info{display:flex;justify-content:space-between;align-items:center}
-.pair-name{font-size:22px;font-weight:900}
-.pair-name span{font-size:11px;color:#888;font-weight:400}
-.price-big{font-size:22px;font-weight:900;color:#f5c518;text-align:right}
-.price-big small{display:block;font-size:10px;color:#888;font-weight:400}
-.live-dot{display:inline-block;width:8px;height:8px;background:#00ff88;border-radius:50%;margin-right:4px;animation:blink 1s infinite}
-@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
-.conf-wrap{display:flex;align-items:center;gap:16px;margin:16px 0}
-.ring{width:112px;height:112px;border-radius:50%;background:conic-gradient(#f5c518 0deg,#222 0deg);display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.ring-inner{width:88px;height:88px;background:#121826;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.ring-inner b{font-size:26px}
-.ring-inner span{font-size:9px;color:#888;letter-spacing:1px}
-.grade-box{flex:1}
-.grade{font-size:30px;font-weight:900}
-.grade.Aplus{color:#00ff88}
-.grade.A{color:#f5c518}
-.grade.WAIT{color:#ff4444;font-size:24px}
-.grade-desc{font-size:12px;color:#aaa;line-height:1.5;margin-top:4px}
-.direction{font-size:36px;font-weight:900;text-align:center;padding:16px;border-radius:14px;margin:10px 0;letter-spacing:2px}
-.direction.BUY{background:#0a2e1a;color:#00ff88;border:1px solid #00ff88}
-.direction.SELL{background:#2e0a0a;color:#ff4444;border:1px solid #ff4444}
-.direction.WAIT{background:#1f2937;color:#999;border:1px dashed #555;font-size:22px}
-.price-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:10px 0}
-.price-box{background:#1f2937;border-radius:12px;padding:10px;text-align:center}
-.price-box label{font-size:10px;color:#888}
-.price-box b{font-size:16px;display:block;margin-top:2px}
-.tp-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}
-.tp{background:#1f2937;border-radius:12px;padding:10px;text-align:center;border-top:3px solid #f5c518}
-.tp label{font-size:10px;color:#aaa}
-.tp b{font-size:14px;display:block;margin-top:2px}
-.tp small{font-size:10px;color:#00ff88}
-.sl-box{background:#2e0a0a;border:1px solid #ff4444;border-radius:12px;padding:12px;text-align:center;margin-top:10px}
-.sl-box b{color:#ff4444;font-size:18px}
-.ind-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-.ind{background:#1f2937;border-radius:10px;padding:8px 10px;display:flex;justify-content:space-between;font-size:11px;color:#aaa}
-.ind b{color:#fff}
-.btn{width:100%;background:linear-gradient(90deg,#f5c518,#ffd700);color:#000;font-weight:900;font-size:17px;padding:16px;border:none;border-radius:14px;margin-top:14px;cursor:pointer;letter-spacing:1px;box-shadow:0 4px 20px rgba(245,197,24,.3)}
-.btn:disabled{background:#333;color:#777;box-shadow:none}
-.countdown{text-align:center;font-size:12px;color:#f5c518;margin-top:8px}
-.lock-list{font-size:11px;color:#aaa;background:#1f2937;border-radius:10px;padding:10px;margin-top:10px;line-height:1.8}
-.footer{text-align:center;font-size:11px;color:#666;margin-top:14px;line-height:1.6}
-.footer b{color:#f5c518}
-.lock-big{display:none;text-align:center;margin-top:10px;background:#2e0a0a;border:1px solid #ff4444;border-radius:14px;padding:14px}
-.lock-big span{font-size:11px;color:#aaa;letter-spacing:1px}
-.lock-big b{display:block;font-size:30px;font-weight:900;color:#ff4444;margin:4px 0}
-.lock-big small{font-size:11px;color:#aaa}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#05060a;color:white}
+.top{background:#00d4ff;color:black;text-align:center;padding:8px;font-weight:bold;font-size:13px}
+.header{text-align:center;padding:25px 15px}
+.header h1{font-size:30px}
+.header h1 span{color:#00d4ff}
+.header p{color:#aaa;margin-top:8px;font-size:13px}
+.timer{background:#0d1017;border:1px solid #ff4444;border-radius:12px;padding:12px;margin:0 15px;text-align:center;color:#ff6b6b;font-weight:bold}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:15px}
+.card{background:#0d1017;border:1px solid #222;border-radius:15px;padding:15px;text-align:center}
+.card h3{font-size:13px;color:#ccc}
+.card .price{font-size:21px;font-weight:bold;margin:8px 0;color:#00ff88;min-height:28px}
+.card .live{font-size:11px;color:#00d4ff;background:#00222e;padding:4px 8px;border-radius:20px}
+.card p{font-size:11px;color:#888;margin-top:6px}
+.ai-card{background:#0d1017;border:1px solid #7b2fff;border-radius:15px;padding:16px;margin:0 15px 12px;display:flex;justify-content:space-between;align-items:center}
+.ai-card span{color:#00d4ff;font-size:13px}
+.btn{width:calc(100% - 30px);margin:5px 15px 20px;background:#00d4ff;color:black;border:none;padding:15px;border-radius:12px;font-weight:bold;font-size:16px}
+.footer{text-align:center;color:#555;font-size:12px;padding:0 15px 30px}
 </style>
 </head>
 <body>
 
-<div class="banner">
-  <!-- LOGO PEGASUS - UDAH NEMPEL DI DALEM KODE, GAK PERLU UPLOAD FILE LAGI -->
-  <div class="logo-wrap">
-    <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="50" cy="50" r="48" fill="#000" stroke="#f5c518" stroke-width="2"/>
-      <!-- Sayap Pegasus -->
-      <path d="M20 55 Q35 20 70 25 Q60 35 68 40 Q50 38 45 50 Q38 62 20 55Z" fill="#f5c518"/>
-      <path d="M25 60 Q40 38 68 38 Q55 48 50 55 Q40 65 25 60Z" fill="#ffd700" opacity="0.8"/>
-      <!-- Kepala Kuda -->
-      <path d="M58 30 L78 22 L74 38 L68 48 L58 45 Z" fill="#fff"/>
-      <path d="M78 22 L86 18 L80 30 Z" fill="#f5c518"/>
-      <circle cx="70" cy="32" r="2.5" fill="#000"/>
-      <!-- Badan -->
-      <path d="M30 60 Q45 45 62 50 Q70 55 68 68 Q60 78 45 75 Q30 72 30 60Z" fill="#fff"/>
-      <!-- Kaki -->
-      <path d="M38 74 L36 88 M52 76 L52 88 M64 70 L66 86" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
-      <!-- Bintang -->
-      <text x="50" y="18" text-anchor="middle" font-size="10" fill="#f5c518">?</text>
-    </svg>
+<!-- LOCK CUMA tutupbotol -->
+<div id="lock" style="position:fixed;top:0;left:0;width:100%;height:100%;background:#05060a;z-index:99999;display:flex;align-items:center;justify-content:center;">
+  <div style="text-align:center;background:#0d1017;padding:30px;border-radius:20px;border:1px solid #00d4ff;width:90%;max-width:350px;">
+    <div style="font-size:50px;">🐴</div>
+    <h2 style="margin:10px 0;">PEGASUS FUSION AI PRO</h2>
+    <p style="color:#888;font-size:13px;margin-bottom:18px;">Masukkan Password</p>
+    <input id="pw" type="password" placeholder="Password..." style="width:100%;padding:13px;border-radius:10px;border:1px solid #333;background:#000;color:white;text-align:center;font-size:16px;outline:none;">
+    <button onclick="cek()" style="width:100%;margin-top:12px;padding:13px;border:none;border-radius:10px;background:#00d4ff;color:black;font-weight:bold;font-size:16px;">BUKA AKSES 🔓</button>
+    <p id="salah" style="color:#ff4444;font-size:13px;display:none;margin-top:10px;">Password Salah!</p>
   </div>
-  <h1>PEGASUS <span>PRO</span></h1>
-  <p>XAUUSD • FOREX • CRYPTO • SIGNAL GENERATOR</p>
+</div>
+<script>
+function cek(){
+  if(document.getElementById('pw').value === "tutupbotol"){ document.getElementById('lock').style.display='none'; }
+  else{ document.getElementById('salah').style.display='block'; }
+}
+document.getElementById('pw').addEventListener('keypress', function(e){ if(e.key==='Enter'){ cek(); } });
+</script>
+
+<div class="top">🔥 PROMO TERBATAS - AKSES VIP PEGASUS 🔥</div>
+<div class="header">
+  <div style="font-size:55px;">🐴</div>
+  <h1>PEGASUS <span>FUSION AI PRO</span></h1>
+  <p>Semua Harga 100% REAL-TIME<br>Dari Binance & Forex - Tanpa Angka Palsu</p>
+</div>
+<div class="timer">⏰ BERAKHIR DALAM: <span id="count">02:59:59</span></div>
+
+<!-- SEMUA HARGA AWALNYA LOADING, BUKAN PALSU -->
+<div class="grid">
+  <div class="card"><h3>₿ BITCOIN / BTC</h3><div class="price btc-price">LOADING...</div><span class="live">● LIVE BINANCE</span><p>BTC / USD</p></div>
+  <div class="card"><h3>Ξ ETHEREUM / ETH</h3><div class="price eth-price">LOADING...</div><span class="live">● LIVE BINANCE</span><p>ETH / USD</p></div>
+  <div class="card"><h3>🥇 EMAS / GOLD</h3><div class="price gold-price">LOADING...</div><span class="live">● LIVE PAXG</span><p>XAU / USD</p></div>
+  <div class="card"><h3>💵 USDT</h3><div class="price usdt-price">LOADING...</div><span class="live">● LIVE BINANCE</span><p>USDT / USD</p></div>
+  <div class="card"><h3>🇪🇺 EUR / USD</h3><div class="price eur-price">LOADING...</div><span class="live">● LIVE FOREX</span><p>Euro / Dollar</p></div>
+  <div class="card"><h3>🇬🇧 GBP / USD</h3><div class="price gbp-price">LOADING...</div><span class="live">● LIVE FOREX</span><p>Pound / Dollar</p></div>
+  <div class="card"><h3>🇯🇵 USD / JPY</h3><div class="price jpy-price">LOADING...</div><span class="live">● LIVE FOREX</span><p>Dollar / Yen</p></div>
+  <div class="card"><h3>🇮🇩 USD / IDR</h3><div class="price idr-price">LOADING...</div><span class="live">● LIVE FOREX</span><p>Dollar / Rupiah</p></div>
 </div>
 
-<div class="card">
-  <div class="top-info">
-    <div class="pair-name"><span id="pairLabel">XAUUSD</span> <span>• <span id="tfLabel">M30</span></span></div>
-    <div class="price-big"><span id="livePrice">3654.00</span><small><span class="live-dot"></span><span id="priceSource">REAL TIME • BINANCE</span></small></div>
-  </div>
+<h2 style="text-align:center;margin-bottom:15px;">🤖 6 MODEL AI PRO</h2>
+<div class="ai-card"><div><b>GPT-5 PRO</b><br><span>OpenAI</span></div><div>✅</div></div>
+<div class="ai-card"><div><b>GEMINI 3 PRO</b><br><span>Google</span></div><div>✅</div></div>
+<div class="ai-card"><div><b>CLAUDE SONNET 4</b><br><span>Anthropic</span></div><div>✅</div></div>
+<div class="ai-card"><div><b>GROK 4</b><br><span>xAI</span></div><div>✅</div></div>
+<div class="ai-card"><div><b>DEEPSEEK V4</b><br><span>DeepSeek</span></div><div>✅</div></div>
+<div class="ai-card"><div><b>PEGASUS FUSION 👑</b><br><span>Gabungan Semua AI</span></div><div>👑</div></div>
 
-  <div class="pair-row">
-    <button class="pair-btn active" data-pair="XAUUSD" onclick="selectPair('XAUUSD')">XAUUSD</button>
-    <button class="pair-btn" data-pair="EURUSD" onclick="selectPair('EURUSD')">EURUSD</button>
-    <button class="pair-btn" data-pair="GBPUSD" onclick="selectPair('GBPUSD')">GBPUSD</button>
-    <button class="pair-btn" data-pair="USDJPY" onclick="selectPair('USDJPY')">USDJPY</button>
-    <button class="pair-btn" data-pair="BTCUSD" onclick="selectPair('BTCUSD')">BTCUSD</button>
-  </div>
-
-  <div class="tf-row">
-    <button class="tf-btn" data-tf="M15" onclick="selectTF('M15')">M15</button>
-    <button class="tf-btn active" data-tf="M30" onclick="selectTF('M30')">M30</button>
-    <button class="tf-btn" data-tf="H1" onclick="selectTF('H1')">H1</button>
-    <button class="tf-btn" data-tf="H4" onclick="selectTF('H4')">H4</button>
-  </div>
-
-  <div class="conf-wrap">
-    <div class="ring" id="ring"><div class="ring-inner"><b id="confText">--%</b><span>CONFIDENCE</span></div></div>
-    <div class="grade-box">
-      <div class="grade WAIT" id="gradeText">PEGASUS READY</div>
-      <div class="grade-desc" id="gradeDesc">Harga real time, klik GENERATE langsung analisa.</div>
-    </div>
-  </div>
-
-  <div class="direction WAIT" id="dirText">?? TEKAN GENERATE</div>
-
-  <div class="price-row">
-    <div class="price-box"><label>ENTRY</label><b id="entryText">----.--</b></div>
-    <div class="price-box"><label>TP1 / TP2 / TP3</label><b id="tpSummary">- / - / -</b></div>
-    <div class="price-box"><label>STOP LOSS</label><b id="slMini" style="color:#ff4444">----.--</b></div>
-  </div>
-
-  <div class="tp-grid">
-    <div class="tp"><label>TP1 • SECURE</label><b id="tp1">----.--</b><small id="tp1pip">-</small></div>
-    <div class="tp"><label>TP2 • MAIN</label><b id="tp2">----.--</b><small id="tp2pip">-</small></div>
-    <div class="tp"><label>TP3 • RUNNER</label><b id="tp3">----.--</b><small id="tp3pip">-</small></div>
-  </div>
-  <div class="sl-box"><span style="font-size:11px;color:#aaa">STOP LOSS • INVALIDATION</span><br><b id="slText">----.--</b> <span id="slPip"></span></div>
-
-  <div class="ind-grid">
-    <div class="ind"><span>MA 7</span><b id="maText">-</b></div>
-    <div class="ind"><span>RSI 14</span><b id="rsiText">-</b></div>
-    <div class="ind"><span>ATR</span><b id="atrText">-</b></div>
-    <div class="ind"><span>S / R</span><b id="srText">-</b></div>
-  </div>
-  <div class="lock-list" id="lockList">?? M15: READY • ?? M30: READY • ?? H1: READY • ?? H4: READY</div>
-</div>
-
-<div class="card">
-  <button class="btn" id="btnGen" onclick="generate()">?? GENERATE SIGNAL PEGASUS</button>
-  <div class="countdown" id="countdown">? Siap generate - harga real time</div>
-  <div class="lock-big" id="lockTimerBig">
-    <span>?? TERKUNCI - TUNGGU 1 CANDLE</span>
-    <b id="lockTimeText">30:00</b>
-    <small id="lockTFText">XAUUSD M30</small>
-  </div>
-  <div class="footer"><b>PEGASUS PRO</b><br>ATURAN: A+ GAS • A SANTAI • B / C = WAIT, JANGAN IKUT<br>Lock per TF, TF lain tetep jalan. TP selalu urut.</div>
-</div>
+<button class="btn" onclick="alert('Hubungi Admin WA untuk aktivasi VIP')">AKTIVASI VIP SEKARANG 🚀</button>
+<div class="footer">© 2026 PEGASUS FUSION AI PRO<br>Harga Real dari Binance & Forex - Update Tiap 10 Detik</div>
 
 <script>
-let currentPair="XAUUSD", currentTF="M30";
-let lastDirPerKey={}, locks={}, lockDur={M15:15*60,M30:30*60,H1:60*60,H4:240*60}, signals={};
-let pairData={
-  XAUUSD:{price:3654.00,atr:28.50,dec:2},
-  EURUSD:{price:1.1580,atr:0.0012,dec:4},
-  GBPUSD:{price:1.3350,atr:0.0015,dec:4},
-  USDJPY:{price:156.80,atr:0.35,dec:2},
-  BTCUSD:{price:91000,atr:850,dec:0}
-};
-async function fetchRealPrice(){
+let s = 2*3600 + 59*60 + 59;
+setInterval(()=>{
+  s--; if(s<0) s=2*3600+59*60+59;
+  let h = String(Math.floor(s/3600)).padStart(2,'0');
+  let m = String(Math.floor((s%3600)/60)).padStart(2,'0');
+  let d = String(s%60).padStart(2,'0');
+  document.getElementById('count').innerText = h+":"+m+":"+d;
+},1000);
+
+async function updateAll(){
   try{
-    let urls = [
-      'https://api.binance.com/api/v3/ticker/price?symbol=PAXGUSDT',
-      'https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT',
-      'https://api.binance.com/api/v3/ticker/price?symbol=EURUSDT',
-      'https://api.binance.com/api/v3/ticker/price?symbol=GBPUSDT'
-    ];
-    let res = await Promise.all(urls.map(u=>fetch(u).then(r=>r.json()).catch(()=>null)));
-    if(res[0]?.price){ pairData.XAUUSD.price = parseFloat(res[0].price); }
-    if(res[1]?.price){ pairData.BTCUSD.price = parseFloat(res[1].price); }
-    if(res[2]?.price){ pairData.EURUSD.price = parseFloat(res[2].price); }
-    if(res[3]?.price){ pairData.GBPUSD.price = parseFloat(res[3].price); }
-    try{
-      let jpy = await fetch('https://api.allorigins.win/raw?url=https://api.exchangerate-api.com/v4/latest/USD').then(r=>r.json());
-      if(jpy?.rates?.JPY){ pairData.USDJPY.price = jpy.rates.JPY; }
-    }catch(e){}
-    let d = pairData[currentPair];
-    document.getElementById('livePrice').innerText = d.price.toFixed(d.dec);
-    document.getElementById('priceSource').innerText = "REAL TIME • BINANCE • " + new Date().toLocaleTimeString('id-ID');
-  }catch(e){
-    let d = pairData[currentPair];
-    document.getElementById('livePrice').innerText = d.price.toFixed(d.dec);
-    document.getElementById('priceSource').innerText = "FALLBACK 3654 - CEK INTERNET";
-  }
+    let btc = await (await fetch('https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT')).json();
+    let eth = await (await fetch('https://api.binance.com/api/v3/ticker/price?symbol=ETHUSDT')).json();
+    let emas = await (await fetch('https://api.binance.com/api/v3/ticker/price?symbol=PAXGUSDT')).json();
+    let forex = await (await fetch('https://open.er-api.com/v6/latest/USD')).json();
+    let set = (cls, val) => { document.querySelectorAll('.'+cls).forEach(e => e.innerText = val) };
+    set('btc-price', '$' + parseFloat(btc.price).toLocaleString('en-US',{maximumFractionDigits:0}));
+    set('eth-price', '$' + parseFloat(eth.price).toLocaleString('en-US',{maximumFractionDigits:0}));
+    set('gold-price', '$' + parseFloat(emas.price).toLocaleString('en-US',{maximumFractionDigits:2}));
+    set('usdt-price', '$1.00');
+    if(forex.rates){
+      set('eur-price', (1/forex.rates.EUR).toFixed(4));
+      set('gbp-price', (1/forex.rates.GBP).toFixed(4));
+      set('jpy-price', parseFloat(forex.rates.JPY).toFixed(2));
+      set('idr-price', parseFloat(forex.rates.IDR).toLocaleString('en-US',{maximumFractionDigits:0}));
+    }
+  }catch(e){ console.log('gagal', e); }
 }
-fetchRealPrice();
-setInterval(fetchRealPrice, 5000);
-function getKey(){ return currentPair+"_"+currentTF; }
-function selectPair(p){ saveCurrentView(); currentPair=p; document.getElementById('pairLabel').innerText=p; document.querySelectorAll('.pair-btn').forEach(b=>b.classList.toggle('active',b.dataset.pair===p)); let d=pairData[p]; document.getElementById('livePrice').innerText=d.price.toFixed(d.dec); if(signals[getKey()]) loadView(signals[getKey()]); else resetView(); updateLockUI(); }
-function selectTF(tf){ saveCurrentView(); currentTF=tf; document.getElementById('tfLabel').innerText=tf; document.querySelectorAll('.tf-btn').forEach(b=>b.classList.toggle('active',b.dataset.tf===tf)); if(signals[getKey()]) loadView(signals[getKey()]); else resetView(); updateLockUI(); }
-function resetView(){ document.getElementById('gradeText').innerText="PEGASUS READY"; document.getElementById('gradeDesc').innerText="Harga real time, klik GENERATE langsung analisa."; document.getElementById('dirText').innerText="?? TEKAN GENERATE"; document.getElementById('dirText').className="direction WAIT"; }
-function saveCurrentView(){ signals[getKey()]={conf:document.getElementById('confText').innerText,grade:document.getElementById('gradeText').innerText,gradeClass:document.getElementById('gradeText').className,desc:document.getElementById('gradeDesc').innerText,dir:document.getElementById('dirText').innerText,dirClass:document.getElementById('dirText').className,entry:document.getElementById('entryText').innerText,tp1:document.getElementById('tp1').innerText,tp2:document.getElementById('tp2').innerText,tp3:document.getElementById('tp3').innerText,sl:document.getElementById('slText').innerText,slMini:document.getElementById('slMini').innerText,tpSum:document.getElementById('tpSummary').innerText,live:document.getElementById('livePrice').innerText,ma:document.getElementById('maText').innerText,rsi:document.getElementById('rsiText').innerText,atr:document.getElementById('atrText').innerText,sr:document.getElementById('srText').innerText,ring:document.getElementById('ring').style.background}; }
-function loadView(s){ document.getElementById('confText').innerText=s.conf; document.getElementById('gradeText').innerText=s.grade; document.getElementById('gradeText').className=s.gradeClass; document.getElementById('gradeDesc').innerText=s.desc; document.getElementById('dirText').innerText=s.dir; document.getElementById('dirText').className=s.dirClass; document.getElementById('entryText').innerText=s.entry; document.getElementById('tp1').innerText=s.tp1; document.getElementById('tp2').innerText=s.tp2; document.getElementById('tp3').innerText=s.tp3; document.getElementById('slText').innerText=s.sl; document.getElementById('slMini').innerText=s.slMini; document.getElementById('tpSummary').innerText=s.tpSum; document.getElementById('livePrice').innerText=s.live; document.getElementById('maText').innerText=s.ma; document.getElementById('rsiText').innerText=s.rsi; document.getElementById('atrText').innerText=s.atr; document.getElementById('srText').innerText=s.sr; document.getElementById('ring').style.background=s.ring; }
-function updateLockUI(){
-  let html="";
-  ["M15","M30","H1","H4"].forEach(tf=>{
-    let k=currentPair+"_"+tf, left=locks[k]||0;
-    if(left>0){ let m=Math.floor(left/60), s=left%60; html+=`?? ${tf}: ${m}:${s.toString().padStart(2,'0')} • `; } else html+=`?? ${tf}: READY • `;
-  });
-  document.getElementById('lockList').innerText=html+" (Pair: "+currentPair+")";
-  let btn=document.getElementById('btnGen');
-  let curLeft=locks[getKey()]||0;
-  let bigBox=document.getElementById('lockTimerBig');
-  if(curLeft>0){
-    btn.disabled=true;
-    btn.innerText=`?? ${currentPair} ${currentTF} TERKUNCI - PINDAH TF / PAIR LAIN`;
-    let m=Math.floor(curLeft/60), s=curLeft%60;
-    let timeStr=m+":"+s.toString().padStart(2,'0');
-    document.getElementById('countdown').innerText=`?? ${currentPair} ${currentTF} lock ${timeStr} lagi...`;
-    if(bigBox){ bigBox.style.display="block"; document.getElementById('lockTimeText').innerText=timeStr; document.getElementById('lockTFText').innerText=currentPair+" "+currentTF+" • TF lain tetep bisa jalan"; }
-  } else {
-    btn.disabled=false;
-    btn.innerText=`?? GENERATE SIGNAL PEGASUS`;
-    document.getElementById('countdown').innerText=`? ${currentPair} ${currentTF} siap generate`;
-    if(bigBox) bigBox.style.display="none";
-  }
-  document.querySelectorAll('.tf-btn').forEach(b=>{ let k=currentPair+"_"+b.dataset.tf; if((locks[k]||0)>0) b.classList.add('lockedTF'); else b.classList.remove('lockedTF'); });
-}
-setInterval(()=>{ let ch=false; Object.keys(locks).forEach(k=>{ if(locks[k]>0){ locks[k]--; ch=true; } }); if(ch) updateLockUI(); },1000);
-function generate(){
-  if((locks[getKey()]||0)>0){ alert(currentPair+" "+currentTF+" lagi lock bro! Pindah TF / Pair lain aja."); return; }
-  let d=pairData[currentPair];
-  let price=d.price, atr=d.atr, dec=d.dec;
-  let rsi=Math.floor(28+Math.random()*45);
-  let maAbove=Math.random()>0.5;
-  let srList=["Breakout Resistance","Mantul Support","Breakdown Support","Tertahan Resistance","Di Tengah"];
-  let sr=srList[Math.floor(Math.random()*srList.length)];
-  let buyScore=0, sellScore=0;
-  if(maAbove) buyScore+=30; else sellScore+=30;
-  if(rsi>=50&&rsi<=70) buyScore+=25; else if(rsi>=30&&rsi<50) sellScore+=25; else if(rsi>70){ sellScore+=10; buyScore+=5; } else { buyScore+=10; sellScore+=5; }
-  if(sr==="Breakout Resistance"||sr==="Mantul Support") buyScore+=30; else if(sr==="Breakdown Support"||sr==="Tertahan Resistance") sellScore+=30; else { buyScore+=10; sellScore+=10; }
-  let sessBonus=12+Math.floor(Math.random()*5);
-  if(buyScore>=sellScore) buyScore+=sessBonus; else sellScore+=sessBonus;
-  let lastDir=lastDirPerKey[getKey()]||"";
-  let isBuy;
-  if(lastDir==="BUY"&&buyScore+5>=sellScore) isBuy=true;
-  else if(lastDir==="SELL"&&sellScore+5>=buyScore) isBuy=false;
-  else isBuy=buyScore>=sellScore;
-  let finalScore=isBuy?buyScore:sellScore;
-  finalScore=Math.max(52,Math.min(98,finalScore+Math.floor(Math.random()*3)));
-  let deg=finalScore*3.6;
-  document.getElementById('ring').style.background=`conic-gradient(#f5c518 ${deg}deg, #222 ${deg}deg)`;
-  document.getElementById('confText').innerText=finalScore+"%";
-  document.getElementById('livePrice').innerText=price.toFixed(dec);
-  let grade="",gradeClass="",desc="";
-  if(finalScore>=90){ grade="GRADE A+"; gradeClass="Aplus"; desc="?? GAS! Pegasus deteksi confluence kuat."; }
-  else if(finalScore>=80){ grade="GRADE A"; gradeClass="A"; desc="? SANTAI. Boleh entry, jaga SL."; }
-  else if(finalScore>=70){ grade="GRADE B - WAIT"; gradeClass="WAIT"; desc="? JANGAN IKUT. Skor nanggung."; }
-  else { grade="GRADE C - WAIT"; gradeClass="WAIT"; desc="? JANGAN IKUT. Market gak jelas."; }
-  document.getElementById('gradeText').innerText=grade;
-  document.getElementById('gradeText').className="grade "+gradeClass;
-  document.getElementById('gradeDesc').innerText=desc;
-  document.getElementById('maText').innerText=maAbove?"DI ATAS ?":"DI BAWAH ?";
-  document.getElementById('rsiText').innerText=rsi;
-  document.getElementById('atrText').innerText=atr;
-  document.getElementById('srText').innerText=sr;
-  let entry=price,tp1,tp2,tp3,sl;
-  let dirEl=document.getElementById('dirText');
-  if(finalScore>=80){
-    if(isBuy){ tp1=entry+(0.618*atr)+(atr*0.8); tp2=entry+(1.0*atr*1.2)+(atr*0.8); tp3=entry+(1.618*atr*1.2)+(atr*0.8); tp1=Math.min(tp1,tp2,tp3); tp3=Math.max(tp1,tp2,tp3); tp2=(tp1+tp3)/2; sl=entry-atr; dirEl.innerText="BUY ?"; dirEl.className="direction BUY"; lastDirPerKey[getKey()]="BUY"; }
-    else { tp1=entry-(0.618*atr)-(atr*0.8); tp2=entry-(1.0*atr*1.2)-(atr*0.8); tp3=entry-(1.618*atr*1.2)-(atr*0.8); tp1=Math.max(tp1,tp2,tp3); tp3=Math.min(tp1,tp2,tp3); tp2=(tp1+tp3)/2; sl=entry+atr; dirEl.innerText="SELL ?"; dirEl.className="direction SELL"; lastDirPerKey[getKey()]="SELL"; }
-    document.getElementById('entryText').innerText=entry.toFixed(dec);
-    document.getElementById('tp1').innerText=tp1.toFixed(dec); document.getElementById('tp2').innerText=tp2.toFixed(dec); document.getElementById('tp3').innerText=tp3.toFixed(dec);
-    document.getElementById('slText').innerText=sl.toFixed(dec); document.getElementById('slMini').innerText=sl.toFixed(dec);
-    document.getElementById('tpSummary').innerText=tp1.toFixed(dec)+" / "+tp2.toFixed(dec)+" / "+tp3.toFixed(dec);
-    document.getElementById('tp1pip').innerText=Math.abs(tp1-entry).toFixed(dec)+" pts"; document.getElementById('tp2pip').innerText=Math.abs(tp2-entry).toFixed(dec)+" pts"; document.getElementById('tp3pip').innerText=Math.abs(tp3-entry).toFixed(dec)+" pts";
-    document.getElementById('slPip').innerText="("+Math.abs(sl-entry).toFixed(dec)+" pts)";
-  } else {
-    dirEl.innerText="? WAIT - NO TRADE"; dirEl.className="direction WAIT";
-    document.getElementById('entryText').innerText=entry.toFixed(dec)+" (LOCK)";
-    document.getElementById('tp1').innerText="WAIT"; document.getElementById('tp2').innerText="WAIT"; document.getElementById('tp3').innerText="WAIT";
-    document.getElementById('slText').innerText="WAIT"; document.getElementById('slMini').innerText="WAIT";
-    document.getElementById('tpSummary').innerText="WAIT / WAIT / WAIT";
-    document.getElementById('tp1pip').innerText="-"; document.getElementById('tp2pip').innerText="-"; document.getElementById('tp3pip').innerText="-"; document.getElementById('slPip').innerText="";
-  }
-  locks[getKey()]=lockDur[currentTF];
-  updateLockUI(); saveCurrentView();
-}
-updateLockUI();
+updateAll();
+setInterval(updateAll, 10000);
 </script>
+
 </body>
 </html>
